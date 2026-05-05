@@ -1,0 +1,136 @@
+.wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    color: #150101;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+
+    background-image: url('https://i.pinimg.com/originals/03/b4/52/03b452a4e2f9e08a900ef065670ab513.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+.avatar {
+    width: 250px;
+    height: 350px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    background-color: #f0f0f0;
+}
+
+.avatarImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.avatarPlaceholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: #e0e0e0;
+    font-size: 64px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #555;
+}
+
+.headerInfo {
+    text-align: left;
+}
+
+.nameTitle {
+    font-size: 32px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 0 5px 0;
+}
+
+.statusBadge {
+    font-size: 14px;
+    text-transform: uppercase;
+    color: #444;
+    letter-spacing: 1px;
+}
+
+.aboutSection {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    grid-column: 1 / 2;
+}
+
+.sectionTitle {
+    font-size: 24px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #101010;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.aboutText {
+    font-size: 16px;
+    line-height: 1.6;
+    white-space: pre-line;
+    border-bottom: solid 1px rgba(17, 16, 16, 0.3);
+    border-top: solid 1px rgba(11, 11, 11, 0.3);
+}
+
+.postsGridContainer {
+    grid-column: 2 / 3;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    align-self: flex-start;
+}
+
+.postsTitle {
+    font-size: 20px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.postsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.postCard {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.postImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.postImage:hover {
+    transform: scale(1.05);
+}
