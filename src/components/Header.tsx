@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router'
 import { useSelector } from 'react-redux'
 import { useNavigate } from 'react-router'
@@ -10,6 +10,13 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const userName = currentUser?.name || 'Имя пользователя'
   const userAvatar = currentUser?.avatarUrl || ''
+  const [avatarBroken, setAvatarBroken] = useState(false)
+
+  useEffect(() => {
+    setAvatarBroken(false)
+  }, [userAvatar])
+
+  const showAvatar = Boolean(userAvatar) && !avatarBroken
 
   return (
     <header className="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm py-2 sticky-top">
@@ -22,8 +29,8 @@ const Header = () => {
           <NavLink to="/" className="nav-link text-secondary">
             Home
           </NavLink>
-          <NavLink to="/" className="nav-link text-secondary">
-            Blog
+          <NavLink to="/news" className="nav-link text-secondary">
+            News
           </NavLink>
         </nav>
 
@@ -40,15 +47,16 @@ const Header = () => {
               width: '40px',
               height: '40px',
               cursor: 'pointer',
-              backgroundColor: userAvatar ? 'transparent' : '#6c757d',
+              backgroundColor: showAvatar ? 'transparent' : '#6c757d',
             }}
             onClick={() => setIsMenuOpen((prev) => !prev)}
           >
-            {userAvatar ? (
+            {showAvatar ? (
               <img
                 src={userAvatar}
                 alt="Profile"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                onError={() => setAvatarBroken(true)}
               />
             ) : (
               userName.charAt(0).toUpperCase()

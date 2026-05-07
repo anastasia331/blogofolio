@@ -2,12 +2,10 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import type { User, UserState } from '../types'
 
 const STORAGE_KEY = 'user_profile'
-
 const getInitialUser = (): User => {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (raw) return JSON.parse(raw)
-
-    return {
+return {
         id: 1,
         name: 'Имя пользователя',
         status: 'Начинающий автор',
@@ -15,11 +13,9 @@ const getInitialUser = (): User => {
         avatarUrl: '',
     }
 }
-
 const initialState: UserState = {
     currentUser: getInitialUser(),
 }
-
 const userSlice = createSlice({
     name: 'user',
     initialState,
@@ -35,6 +31,5 @@ const userSlice = createSlice({
         },
     },
 })
-
 export const { updateUser } = userSlice.actions
 export default userSlice.reducer

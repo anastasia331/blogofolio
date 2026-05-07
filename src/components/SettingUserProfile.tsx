@@ -14,14 +14,26 @@ export function SettingUserProfile() {
 
     const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0]
-        if (file) {
-            if (!file.type.startsWith('image/')) {
-                alert('Можно загружать только изображения')
-                return
-            }
-            const imageUrl = URL.createObjectURL(file)
-            setAvatarUrl(imageUrl)
+        if (!file) return
+
+        if (!file.type.startsWith('image/')) {
+            alert('Можно загружать только изображения')
+            return
         }
+
+        const maxBytes = 1_500_000
+        if (file.size > maxBytes) {
+            alert('Файл слишком большой')
+            return
+        }
+
+        const reader = new FileReader()
+        reader.onload = () => {
+            const dataUrl = reader.result
+            if (typeof dataUrl === 'string') setAvatarUrl(dataUrl)
+        }
+        reader.onerror = () => alert('Не удалось прочитать файл')
+        reader.readAsDataURL(file)
     }
 
     const handleSave = () => {

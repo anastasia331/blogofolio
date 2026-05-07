@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import type { RootState } from '../../redux/store'
 import styles from './UserProfile.module.css'
@@ -8,13 +8,26 @@ export const UserProfile: React.FC = () => {
     const name = currentUser?.name || 'Имя пользователя'
     const status = currentUser?.status || 'Статус'
     const info = currentUser?.info ||'Краткое описание о вас'
+    const [avatarBroken, setAvatarBroken] = useState(false)
+
+    useEffect(() => {
+        setAvatarBroken(false)
+    }, [currentUser?.avatarUrl])
+
+    const avatarUrl = currentUser?.avatarUrl
+    const showAvatar = Boolean(avatarUrl) && !avatarBroken
 
     return (
         <div className={styles.wrapper}>
             <header className={styles.header}>
                 <div className={styles.avatar}>
-                    {currentUser?.avatarUrl ? (
-                        <img src={currentUser.avatarUrl} alt={name} className={styles.avatarImage} />
+                    {showAvatar && avatarUrl ? (
+                        <img
+                            src={avatarUrl}
+                            alt={name}
+                            className={styles.avatarImage}
+                            onError={() => setAvatarBroken(true)}
+                        />
                     ) : (
                         <span className={styles.avatarPlaceholder}>{name.charAt(0).toUpperCase()}</span>
                     )}
