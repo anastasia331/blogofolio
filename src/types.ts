@@ -26,6 +26,28 @@ export type ArticleState = {
 
 }
 
+export type LoadArticlesArgs = {
+  limit?: number
+  start?: number
+  search?: string
+  order?: string
+  category?: string
+}
+
+export type NewsPeriod = 'all' | 'day' | 'week' | 'month' | 'range'
+export type NewsCategory = 'space' | 'general' | 'technology' | 'business' | 'sports'
+
+export type SortingProps = {
+  sortOrder: string
+  onSortChange: (value: string) => void
+  period: string
+  onPeriodChange: (value: string) => void
+  fromDate: string
+  toDate: string
+  onFromDateChange: (value: string) => void
+  onToDateChange: (value: string) => void
+}
+
 export type SpaceArticle = {
   id: number
   title: string

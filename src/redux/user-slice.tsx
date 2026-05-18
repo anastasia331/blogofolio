@@ -2,7 +2,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import type { User, UserState } from '../types'
 
 const STORAGE_KEY = 'user_profile'
-const getInitialUser = (): User => {
+const getInitUser = (): User => {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (raw) return JSON.parse(raw)
 return {
@@ -14,7 +14,7 @@ return {
     }
 }
 const initialState: UserState = {
-    currentUser: getInitialUser(),
+    currentUser: getInitUser(),
 }
 const userSlice = createSlice({
     name: 'user',
