@@ -5,6 +5,7 @@ import { loading } from '../redux/article-slice'
 import { selectArticles, selectArticlesError, selectArticlesLoading } from '../redux/article-selectors'
 import NewsCard from './NewsCard'
 import Sorting from './Sorting'
+import Pagination from '../utils/Pagination'
 import type { Article, NewsCategory, NewsPeriod } from '../types'
 
 const sortNews: { id: NewsCategory, label: string }[] = [
@@ -15,9 +16,8 @@ const sortNews: { id: NewsCategory, label: string }[] = [
     { id: 'sports', label: 'Спорт' },
 ]
 const STORAGE_KEY_CATEGORY = 'selected_news_category'
-
 const VALID_CATEGORIES: NewsCategory[] = ['space', 'general', 'technology', 'business', 'sports']
-
+const ITEMS_PER_PAGE = 12
 function readSavedCategory(): NewsCategory {
     try {
         const raw = localStorage.getItem(STORAGE_KEY_CATEGORY)
@@ -39,17 +39,21 @@ const NewsArticles: React.FC = () => {
     const [period, setPeriod] = useState<NewsPeriod>('all')
     const [fromDate, setFromDate] = useState('')
     const [toDate, setToDate] = useState('')
+    const [currentPage, setCurrentPage] = useState(1)
 
     useEffect(() => {
         dispatch(loading({
-            limit: 12,
+            limit: 100,
             start: 0,
             search: '',
             order: sortNew,
             category: activCategory,
         }))
     }, [dispatch, sortNew, activCategory])
-
+    // когда меняем категорию, возвращаемся на первую страницу
+    useEffect(() => {
+        setCurrentPage(1)
+    }, [sortNew, activCategory, period, fromDate, toDate])
     const filteredItems: Article[] = []
     const now = new Date()
     for (let i = 0; i < items.length; i++) {
@@ -103,6 +107,12 @@ const NewsArticles: React.FC = () => {
             }
         }
     }
+    // пагинация
+    const totalPages = Math.max(1, Math.ceil(filteredItems.length / ITEMS_PER_PAGE))
+    const safePage = Math.min(currentPage, totalPages)
+    const startIndex = (safePage - 1) * ITEMS_PER_PAGE
+    const endIndex = startIndex + ITEMS_PER_PAGE
+    const pageItems = filteredItems.slice(startIndex, endIndex)
 
     return (
         <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
@@ -153,18 +163,24 @@ const NewsArticles: React.FC = () => {
 
             <div style={{ opacity: load ? 0.6 : 1, transition: 'opacity 0.2s' }}>
                 <div style={gridStyle}>
-                    {filteredItems.map((article) => (
+                    {pageItems.map((article) => (
                         <NewsCard key={article.id} article={article} />
                     ))}
                 </div>
-
+                <Pagination
+                    currentPage={safePage}
+                    totalPages={totalPages}
+                    onPageChange={setCurrentPage}
+                />
                 {!load && !error && filteredItems.length === 0 && (
                     <h3 style={{ textAlign: 'center' }}>Новостей пока нет</h3>
                 )}
             </div>
-        </div>
+        </div>    
     )
+    
 }
+
 
 const gridStyle: React.CSSProperties = {
     display: 'grid',

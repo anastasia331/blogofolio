@@ -42,8 +42,43 @@ export const loading = createAsyncThunk<Article[], LoadArticlesArgs | void>(
         if (category === 'space') {
             return await articleService.getArticles(limit, start, search, order)
         }
-        const generalNews = await articleService.getGeneralNews(category, search)
-        const sortedNews = [...generalNews.results].sort((a, b) => {
+        const PER_REQUEST = 10
+        const PAGES_TO_LOAD = 5
+        const DELAY_MS = 500
+        const allArticles: Article[] = []
+
+        for (let page = 1; page <= PAGES_TO_LOAD; page++) {
+            if (page > 1) {
+                await new Promise((resolve) => setTimeout(resolve, DELAY_MS))
+            }
+
+            try {
+                const generalNews = await articleService.getGeneralNews(
+                    category,
+                    search,
+                    PER_REQUEST,
+                    page
+                )
+
+                if (generalNews.results.length === 0) {
+                    break
+                }
+
+                allArticles.push(...generalNews.results)
+
+                if (allArticles.length >= limit) {
+                    break
+                }
+            } catch {
+                break
+            }
+        }
+
+        if (allArticles.length === 0) {
+            throw new Error('Не удалось загрузить новости')
+        }
+
+        const sortedNews = [...allArticles].sort((a, b) => {
             const first = new Date(a.publishedAt).getTime()
             const second = new Date(b.publishedAt).getTime()
             if (order === 'published_at') {
@@ -51,6 +86,7 @@ export const loading = createAsyncThunk<Article[], LoadArticlesArgs | void>(
             }
             return second - first
         })
+
         return sortedNews.slice(0, limit)
     }
 )

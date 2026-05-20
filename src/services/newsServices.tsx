@@ -56,10 +56,10 @@ export const articleService = {
     },
 
     // Метод для всех остальных категорий 
-    async getGeneralNews(category: string, search: string) {
+    async getGeneralNews(category: string, search: string, max = 100, page = 1) {
         const url = search
-            ? `https://gnews.io/api/v4/search?q=${search}&lang=ru&apikey=${GNEWS_API_KEY}`
-            : `${GENERAL_URL}?category=${category}&lang=ru&apikey=${GNEWS_API_KEY}`;
+            ? `https://gnews.io/api/v4/search?q=${search}&lang=ru&max=${max}&page=${page}&apikey=${GNEWS_API_KEY}`
+            : `${GENERAL_URL}?category=${category}&lang=ru&max=${max}&page=${page}&apikey=${GNEWS_API_KEY}`;
 
         const response = await fetch(url)
 

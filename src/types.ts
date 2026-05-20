@@ -57,4 +57,8 @@ export type SpaceArticle = {
   news_site: string
   url: string
 }
-
+export type PaginationProps = {
+  currentPage: number
+  totalPages: number
+  onPageChange: (page: number) => void
+}

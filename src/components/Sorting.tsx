@@ -1,6 +1,7 @@
 import React from 'react'
 import type { SortingProps } from '../types'
 
+
 // компонент для сортировки и фильтрации новостей
 function Sorting(props: SortingProps) {
   const {
