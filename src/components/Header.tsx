@@ -1,15 +1,25 @@
 import React, { useEffect, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { clearToken } from '../redux/auth-slice'
+import { clearUser } from '../redux/user-slice'
 import type { RootState } from '../redux/store'
 
 const Header = () => {
+  const dispatch = useDispatch()
   const token = useSelector((state: RootState) => state.auth.token)
   const currentUser = useSelector((state: RootState) => state.user.currentUser)
   const navigate = useNavigate()
+
+  function handleLogout() {
+    dispatch(clearToken())
+    dispatch(clearUser())
+    setProfileMenuOpen(false)
+    navigate('/')
+  }
   const [profileMenuOpen, setProfileMenuOpen] = useState(false)
 
-  const userName = currentUser?.name || 'Имя пользователя'
+  const userName = currentUser?.name || 'User name'
   const userAvatar = currentUser?.avatarUrl || ''
   const [avatarBroken, setAvatarBroken] = useState(false)
 
@@ -35,6 +45,9 @@ const Header = () => {
             <nav className="d-flex flex-wrap align-items-center gap-2">
               <NavLink to="/" className="nav-link text-secondary py-1">
                 Home
+              </NavLink>
+              <NavLink to="/login" className="btn btn-primary btn-sm">
+                Log in
               </NavLink>
               <NavLink to="/signup" className="btn btn-outline-secondary btn-sm">
                 Sign up
@@ -148,12 +161,9 @@ const Header = () => {
                 <button
                   type="button"
                   className="nav-link text-dark py-2 px-3 border-0 bg-transparent text-start w-100"
-                  onClick={() => {
-                            setProfileMenuOpen(false)
-                    navigate('/')
-                  }}
+                  onClick={handleLogout}
                 >
-                          Main
+                          Log out
                 </button>
               </li>
             </ul>

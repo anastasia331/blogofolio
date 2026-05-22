@@ -1,11 +1,12 @@
 import { createBrowserRouter, type RouteObject } from 'react-router'
 import { Layout } from './components/Layout'
-import { Main } from './components/Main'
+import { Main } from './components/Main/Main'
 import { PageUserProfile } from './pages/PageUserProfile'
 import { PageSettingUserProfile } from './pages/PageSettingUserProfile'
 import { PageNews } from './pages/PageNews'
 import { PageOneNews } from './pages/PageOneNews'
 import { PageSignUp } from './pages/PageSignUp'
+import { PageSignIn } from './pages/PageSignIn'
 import { PageActivation } from './pages/PageActivation'
 
 const routes: RouteObject[] = [
@@ -35,6 +36,10 @@ const routes: RouteObject[] = [
             {
                 path: '/signup',
                 Component: PageSignUp
+            },
+            {
+                path: '/login',
+                Component: PageSignIn
             },
             {
                 path: '/activate',

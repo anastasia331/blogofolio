@@ -73,3 +73,7 @@ export type ActivationData = {
   uid: string
   token: string
 }
+export type SignInData = {
+  email: string
+  password: string
+}
