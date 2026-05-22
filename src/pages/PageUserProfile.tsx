@@ -1,9 +1,10 @@
-import { UserProfile } from "../components/UserProfile/UserProfile"
+import React, { type ReactNode } from 'react'
+import { UserProfile } from '../components/UserProfile/UserProfile'
 
-export function PageUserProfile(): React.ReactNode {
-    return (
-        <>
-            <UserProfile />
-        </>
-    )
+export function PageUserProfile(): ReactNode {
+  return (
+    <>
+      <UserProfile />
+    </>
+  )
 }

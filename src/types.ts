@@ -62,3 +62,14 @@ export type PaginationProps = {
   totalPages: number
   onPageChange: (page: number) => void
 }
+
+export type SignUpData = {
+  username: string
+  email: string
+  password: string
+  re_password: string
+}
+export type ActivationData = {
+  uid: string
+  token: string
+}

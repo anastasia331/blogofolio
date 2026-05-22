@@ -5,7 +5,7 @@ import { loading } from '../redux/article-slice'
 import { selectArticles, selectArticlesError, selectArticlesLoading } from '../redux/article-selectors'
 import NewsCard from './NewsCard'
 import Sorting from './Sorting'
-import Pagination from '../utils/Pagination'
+import Pagination from '../utils/pagination'
 import type { Article, NewsCategory, NewsPeriod } from '../types'
 
 const sortNews: { id: NewsCategory, label: string }[] = [

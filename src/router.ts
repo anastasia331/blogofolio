@@ -5,12 +5,15 @@ import { PageUserProfile } from './pages/PageUserProfile'
 import { PageSettingUserProfile } from './pages/PageSettingUserProfile'
 import { PageNews } from './pages/PageNews'
 import { PageOneNews } from './pages/PageOneNews'
+import { PageSignUp } from './pages/PageSignUp'
+import { PageActivation } from './pages/PageActivation'
 
 const routes: RouteObject[] = [
     {
         Component: Layout,
         children: [
-            { path: '/',
+            {
+                path: '/',
                 Component: Main
             },
             {
@@ -29,7 +32,18 @@ const routes: RouteObject[] = [
                 path: '/articles/:id',
                 Component: PageOneNews
             },
-
+            {
+                path: '/signup',
+                Component: PageSignUp
+            },
+            {
+                path: '/activate',
+                Component: PageActivation
+            },
+            {
+                path: '/activate/:uid/:token',
+                Component: PageActivation
+            },
         ],
     },
 ]
