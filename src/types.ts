@@ -29,7 +29,6 @@ export type ArticleState = {
 export type LoadArticlesArgs = {
   limit?: number
   start?: number
-  search?: string
   order?: string
   category?: string
 }
@@ -76,4 +75,24 @@ export type ActivationData = {
 export type SignInData = {
   email: string
   password: string
+}
+export type FormFieldProps = {
+  id: string
+  label: string
+  type: string
+  value: string
+  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void
+}
+
+export type NewsCardProps = {
+  article: Article
+}
+export type GNewsArticle = {
+  title?: string
+  description?: string
+  content?: string
+  image?: string
+  publishedAt?: string
+  url?: string
+  source?: { name?: string }
 }

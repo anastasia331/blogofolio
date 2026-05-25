@@ -2,8 +2,8 @@ import React from 'react'
 import { Link } from 'react-router'
 import { useSelector } from 'react-redux'
 import type { RootState } from '../../redux/store'
-import previewImg from '../assets/i.webp'
-import mainImg from '../assets/i1.webp'
+import previewImg from '../../assets/i.webp'
+import mainImg from '../../assets/i1.webp'
 import styles from './Main.module.css'
 
 const GUEST_IMAGES = [

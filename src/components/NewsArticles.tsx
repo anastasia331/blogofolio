@@ -42,13 +42,18 @@ const NewsArticles: React.FC = () => {
     const [currentPage, setCurrentPage] = useState(1)
 
     useEffect(() => {
-        dispatch(loading({
-            limit: 100,
-            start: 0,
-            search: '',
-            order: sortNew,
-            category: activCategory,
-        }))
+        const request = dispatch(
+            loading({
+                limit: 100,
+                start: 0,
+                order: sortNew,
+                category: activCategory,
+            })
+        )
+
+        return () => {
+            request.abort()
+        }
     }, [dispatch, sortNew, activCategory])
     // когда меняем категорию, возвращаемся на первую страницу
     useEffect(() => {

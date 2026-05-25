@@ -19,7 +19,9 @@ const Header = () => {
   }
   const [profileMenuOpen, setProfileMenuOpen] = useState(false)
 
-  const userName = currentUser?.name || 'User name'
+  const userName =
+    currentUser?.name ||
+    (token ? 'Загрузка...' : 'User name')
   const userAvatar = currentUser?.avatarUrl || ''
   const [avatarBroken, setAvatarBroken] = useState(false)
 

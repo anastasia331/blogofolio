@@ -1,6 +1,9 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
-import { articleService } from '../services/newsServices'
+import { articleService, GNEWS_MAX_PER_REQUEST } from '../services/newsService'
 import type { Article, ArticleState, LoadArticlesArgs } from '../types'
+
+const GNEWS_MAX_API_PAGES = 5
+const GNEWS_DELAY_MS = 1500
 
 const initialState: ArticleState = {
     items: [],
@@ -10,10 +13,9 @@ const initialState: ArticleState = {
 
 export const loading = createAsyncThunk<Article[], LoadArticlesArgs | void>(
     'articles/loading',
-    async (args) => {
+    async (args, { signal }) => {
         let limit = 12
         let start = 0
-        let search = ''
         let order = '-published_at'
         let category = 'space'
 
@@ -26,10 +28,6 @@ export const loading = createAsyncThunk<Article[], LoadArticlesArgs | void>(
                 start = args.start
             }
 
-            if (args.search !== undefined) {
-                search = args.search
-            }
-
             if (args.order !== undefined) {
                 order = args.order
             }
@@ -40,36 +38,55 @@ export const loading = createAsyncThunk<Article[], LoadArticlesArgs | void>(
         }
 
         if (category === 'space') {
-            return await articleService.getArticles(limit, start, search, order)
+            return await articleService.getArticles(limit, start, order, signal)
         }
-        const PER_REQUEST = 10
-        const PAGES_TO_LOAD = 5
-        const DELAY_MS = 500
-        const allArticles: Article[] = []
 
-        for (let page = 1; page <= PAGES_TO_LOAD; page++) {
+        const pagesToLoad = Math.min(
+            Math.ceil(limit / GNEWS_MAX_PER_REQUEST),
+            GNEWS_MAX_API_PAGES
+        )
+        const allArticles: Article[] = []
+        const seenUrls = new Set<string>()
+
+        for (let page = 1; page <= pagesToLoad; page++) {
+            if (signal.aborted) {
+                throw new DOMException('Aborted', 'AbortError')
+            }
+
             if (page > 1) {
-                await new Promise((resolve) => setTimeout(resolve, DELAY_MS))
+                await new Promise((resolve) => setTimeout(resolve, GNEWS_DELAY_MS))
             }
 
             try {
                 const generalNews = await articleService.getGeneralNews(
                     category,
-                    search,
-                    PER_REQUEST,
-                    page
+                    GNEWS_MAX_PER_REQUEST,
+                    page,
+                    signal
                 )
 
                 if (generalNews.results.length === 0) {
                     break
                 }
 
-                allArticles.push(...generalNews.results)
+                for (const article of generalNews.results) {
+                    if (article.url && seenUrls.has(article.url)) continue
+                    if (article.url) seenUrls.add(article.url)
+                    allArticles.push(article)
+                }
 
                 if (allArticles.length >= limit) {
                     break
                 }
-            } catch {
+            } catch (err) {
+                if (signal.aborted) {
+                    throw err
+                }
+                if (page === 1) {
+                    throw err instanceof Error
+                        ? err
+                        : new Error('Не удалось загрузить новости')
+                }
                 break
             }
         }
@@ -105,9 +122,11 @@ const articleSlice = createSlice({
                 state.loading = false
                 state.items = action.payload
             })
-            .addCase(loading.rejected, (state) => {
+            .addCase(loading.rejected, (state, action) => {
                 state.loading = false
-                state.error = 'Не удалось загрузить новости'
+                if (action.meta.aborted) return
+                state.error =
+                    action.error.message || 'Не удалось загрузить новости'
             })
     },
 })

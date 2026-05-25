@@ -1,12 +1,6 @@
 import React from 'react'
+import type { FormFieldProps } from '../types'
 
-type FormFieldProps = {
-  id: string
-  label: string
-  type: string
-  value: string
-  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void
-}
 
 export function FormField({ id, label, type, value, onChange }: FormFieldProps) {
   return (

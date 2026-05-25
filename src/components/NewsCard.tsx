@@ -1,10 +1,7 @@
 import React from 'react'
 import type { Article } from '../types'
 import { Link } from 'react-router'
-
-type NewsCardProps = {
-    article: Article
-}
+import type { NewsCardProps } from '../types'
 
 function NewsCard({ article }: NewsCardProps) {
     const preview =
