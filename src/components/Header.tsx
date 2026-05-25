@@ -87,7 +87,7 @@ const Header = () => {
             }}
                   aria-expanded={profileMenuOpen}
                   aria-haspopup="true"
-                  onClick={() => setProfileMenuOpen((p) => !p)}
+                  onClick={() => setProfileMenuOpen((prev) => !prev)}
           >
             {showAvatar ? (
               <img
@@ -105,7 +105,7 @@ const Header = () => {
                   className="navbar-toggler d-lg-none border-0 shadow-none px-2 py-1"
             type="button"
                   aria-label="Меню"
-                  onClick={() => setProfileMenuOpen((p) => !p)}
+                  onClick={() => setProfileMenuOpen((prev) => !prev)}
           >
             <span className="navbar-toggler-icon"></span>
           </button>
